@@ -26,8 +26,6 @@ body {
 
 .form-card {
   background: #ffffff;
-  border: 1px solid rgb(0 0 0 / 0.1);
-  box-shadow: 0 24px 70px -42px rgb(0 0 0 / 0.26), 0 2px 8px rgb(0 0 0 / 0.04);
 }
 
 .form-field {

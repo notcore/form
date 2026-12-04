@@ -13,7 +13,7 @@ import {
 } from "@/lib/validation";
 
 const fieldBase =
-  "form-field w-full rounded-2xl px-4 py-3.5 text-[15px] outline-none";
+  "form-field w-full px-3 py-3 text-[15px] outline-none";
 const fieldBad =
   "border-blue-600";
 
@@ -28,7 +28,7 @@ function FieldError({ id, message }: { id: string; message?: string }) {
     <p
       id={id}
       role="alert"
-      className="mt-2 text-xs leading-relaxed text-blue-600"
+      className="mt-2 text-xs leading-relaxed text-black"
     >
       {message}
     </p>
@@ -55,10 +55,10 @@ export default function SubmissionForm() {
     trimmedLength === 0
       ? "text-black/45"
       : trimmedLength < LIMITS.text.min
-        ? "text-blue-400"
+        ? "text-black/60"
         : trimmedLength > LIMITS.text.max
-          ? "text-blue-600"
-          : "text-blue-600";
+          ? "text-black"
+          : "text-black";
 
   function clearError(...fields: Array<keyof FieldErrors>) {
     setErrors((previous) => {
@@ -147,10 +147,10 @@ export default function SubmissionForm() {
       ref={formRef}
       onSubmit={handleSubmit}
       noValidate
-      className="form-card space-y-6 rounded-[28px] p-5 sm:p-8"
+      className="form-card space-y-6 border-t border-black/15 py-6"
     >
       <div className="border-b border-black/10 pb-5">
-        <h2 className="text-lg font-semibold tracking-[-0.03em] text-black">Detail pengiriman</h2>
+        <h2 className="text-lg font-semibold text-black">Detail pengiriman</h2>
         <p className="mt-1 text-sm text-black/50">Tanda * wajib diisi.</p>
       </div>
 
@@ -159,13 +159,13 @@ export default function SubmissionForm() {
           htmlFor="name"
           className="mb-2 block text-sm font-semibold text-black"
         >
-          Nama <span className="text-blue-600">*</span>
+          Nama <span>*</span>
         </label>
         <input
           id="name"
           name="name"
           type="text"
-          value={name}
+          value={name ?? ""}
           onChange={(event) => {
             setName(event.target.value);
             setSuccessMessage(null);
@@ -220,7 +220,7 @@ export default function SubmissionForm() {
         <label
           htmlFor="file"
           className={cn(
-            "flex cursor-pointer items-center justify-center gap-2 rounded-2xl border border-dashed border-black/20 bg-white px-4 py-4 text-sm text-black transition-colors hover:border-blue-400 hover:bg-blue-400/5 peer-focus-visible:outline peer-focus-visible:outline-4 peer-focus-visible:outline-blue-400/25",
+            "flex cursor-pointer items-center justify-center gap-2 border border-dashed border-black/20 bg-white px-3 py-3 text-sm text-black transition-colors hover:border-black/50 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-blue-400",
             errors.file
               ? "border-blue-600"
               : "",
@@ -235,7 +235,7 @@ export default function SubmissionForm() {
         </label>
 
         {fileInfo ? (
-          <div className="mt-3 flex items-center gap-2 rounded-xl bg-blue-400/10 px-3 py-2 text-xs text-black">
+          <div className="mt-3 flex items-center gap-2 border border-black/15 px-3 py-2 text-xs text-black">
             <span className="truncate" title={fileInfo.name}>
               {fileInfo.name}
             </span>
@@ -245,7 +245,7 @@ export default function SubmissionForm() {
             <button
               type="button"
               onClick={removeFile}
-              className="ml-auto shrink-0 rounded-lg px-2 py-1 font-semibold text-blue-600 transition-colors hover:bg-blue-400/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+              className="ml-auto shrink-0 px-2 py-1 font-medium text-black underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
             >
               Hapus
             </button>
@@ -280,7 +280,7 @@ export default function SubmissionForm() {
           id="text"
           name="text"
           rows={5}
-          value={text}
+          value={text ?? ""}
           onChange={(event) => {
             setText(event.target.value);
             setSuccessMessage(null);
@@ -316,7 +316,7 @@ export default function SubmissionForm() {
       {errors.form ? (
         <p
           role="alert"
-          className="rounded-2xl border border-blue-400/40 bg-blue-400/10 px-4 py-3.5 text-sm text-black"
+          className="border-l-2 border-black px-3 py-2 text-sm text-black"
         >
           {errors.form}
         </p>
@@ -326,7 +326,7 @@ export default function SubmissionForm() {
         <p
           role="status"
           aria-live="polite"
-          className="rounded-2xl border border-blue-400/40 bg-blue-400/10 px-4 py-3.5 text-sm text-black"
+          className="border-l-2 border-blue-600 px-3 py-2 text-sm text-black"
         >
           {successMessage}
         </p>
@@ -335,7 +335,7 @@ export default function SubmissionForm() {
       <button
         type="submit"
         disabled={pending}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-blue-600 px-5 py-3.5 text-[15px] font-semibold text-white transition-[transform,background-color,opacity] duration-150 ease-out hover:bg-blue-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-400/30 disabled:cursor-not-allowed disabled:opacity-60 motion-safe:active:scale-[0.985]"
+        className="inline-flex w-full items-center justify-center gap-2 bg-blue-600 px-4 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-blue-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {pending ? (
           <>
