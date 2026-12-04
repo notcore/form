@@ -88,7 +88,8 @@ export async function submitForm(formData: FormData): Promise<ActionState> {
       ok: true,
       message: `Terima kasih, ${name.trim()}. Formulir berhasil dikirim.`,
     };
-  } catch {
+  } catch (error) {
+    console.error("Submission action failed:", error);
     if (uploadedFile && filePath && supabase) {
       try {
         await supabase.storage.from("submissions").remove([filePath]);

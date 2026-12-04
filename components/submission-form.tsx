@@ -127,17 +127,23 @@ export default function SubmissionForm() {
     setSuccessMessage(null);
 
     startTransition(async () => {
-      const result: ActionState = await submitForm(formData);
+      try {
+        const result: ActionState = await submitForm(formData);
 
-      if (result.ok) {
-        form.reset();
-        setName("");
-        setText("");
-        setFileInfo(null);
-        setErrors({});
-        setSuccessMessage(result.message ?? "Formulir berhasil dikirim.");
-      } else {
-        setErrors(result.errors ?? {});
+        if (result.ok) {
+          form.reset();
+          setName("");
+          setText("");
+          setFileInfo(null);
+          setErrors({});
+          setSuccessMessage(result.message ?? "Formulir berhasil dikirim.");
+        } else {
+          setErrors(result.errors ?? { form: "Data belum berhasil dikirim." });
+        }
+      } catch {
+        setErrors({
+          form: "Koneksi terputus atau server bermasalah. Data belum berhasil dikirim; coba lagi.",
+        });
       }
     });
   }
